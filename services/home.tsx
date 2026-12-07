@@ -32,6 +32,20 @@ export type HomeIntervention = {
   description: string | null;
 };
 
+/** Section « Questions fréquentes » de la home (groupe SCF `home` de la page d'accueil). */
+export type HomeQuestion = {
+  /** SCF « Actif » (question_online) */
+  online: boolean | null;
+  /** SCF « Baseline » (question_baseline) */
+  baseline: string | null;
+  /** SCF « Titre » (question_title) */
+  title: string | null;
+  /** SCF « Sous titre » (question_subtitle) */
+  subtitle: string | null;
+  /** SCF « Description » (question_description) */
+  description: string | null;
+};
+
 /** Section « Situations » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeSituations = {
   /** SCF « Actif » (situations_online) */
@@ -185,6 +199,12 @@ type RawHome = {
         testimonyitemName: string | null;
       }[]
     | null;
+  questionOnline: boolean | null;
+  questionBaseline: string | null;
+  questionTitle: string | null;
+  /** graphql_field_name SCF : « questionSubTitle » (T majuscule) */
+  questionSubTitle: string | null;
+  questionDescription: string | null;
 };
 
 const HOME_QUERY = `
@@ -261,6 +281,11 @@ const HOME_QUERY = `
           testimonyItemDescription
           testimonyitemName
         }
+        questionOnline
+        questionBaseline
+        questionTitle
+        questionSubTitle
+        questionDescription
       }
     }
   }
@@ -326,6 +351,19 @@ export async function getHomeIntervention(): Promise<HomeIntervention | null> {
     title: clean(home.interventionTitle),
     subtitle: clean(home.interventionSubTitle),
     description: clean(home.interventionDescription),
+  };
+}
+
+export async function getHomeQuestion(): Promise<HomeQuestion | null> {
+  const home = await getHome();
+  if (!home) return null;
+
+  return {
+    online: home.questionOnline,
+    baseline: clean(home.questionBaseline),
+    title: clean(home.questionTitle),
+    subtitle: clean(home.questionSubTitle),
+    description: clean(home.questionDescription),
   };
 }
 

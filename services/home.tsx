@@ -18,6 +18,20 @@ export type HomeHero = {
   labels: string[];
 };
 
+/** Section « Piliers d'intervention » de la home (groupe SCF `home` de la page d'accueil). */
+export type HomeIntervention = {
+  /** SCF « Actif » (intervention_online) */
+  online: boolean | null;
+  /** SCF « Baseline » (intervention_baseline) */
+  baseline: string | null;
+  /** SCF « Titre » (intervention_title) */
+  title: string | null;
+  /** SCF « Sous titre » (intervention_subtitle) */
+  subtitle: string | null;
+  /** SCF « Description » (intervention_description) */
+  description: string | null;
+};
+
 /** Section « Situations » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeSituations = {
   /** SCF « Actif » (situations_online) */
@@ -119,6 +133,12 @@ type RawHome = {
   heroDescription: string | null;
   heroScreenshot: RawImage;
   heroLabels: { heroLabelsText: string | null }[] | null;
+  interventionOnline: boolean | null;
+  interventionBaseline: string | null;
+  interventionTitle: string | null;
+  /** graphql_field_name SCF : « interventionSubTitle » (T majuscule) */
+  interventionSubTitle: string | null;
+  interventionDescription: string | null;
   situationsOnline: boolean | null;
   situationsTitre: string | null;
   situationsDescription: string | null;
@@ -188,6 +208,11 @@ const HOME_QUERY = `
         heroLabels {
           heroLabelsText
         }
+        interventionOnline
+        interventionBaseline
+        interventionTitle
+        interventionSubTitle
+        interventionDescription
           situationsOnline
         situationsTitre
         situationsDescription
@@ -288,6 +313,19 @@ export async function getHomeHero(): Promise<HomeHero | null> {
     labels: (home.heroLabels ?? [])
       .map((row) => clean(row.heroLabelsText))
       .filter((label): label is string => !!label),
+  };
+}
+
+export async function getHomeIntervention(): Promise<HomeIntervention | null> {
+  const home = await getHome();
+  if (!home) return null;
+
+  return {
+    online: home.interventionOnline,
+    baseline: clean(home.interventionBaseline),
+    title: clean(home.interventionTitle),
+    subtitle: clean(home.interventionSubTitle),
+    description: clean(home.interventionDescription),
   };
 }
 

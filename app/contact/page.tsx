@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { site } from "@/lib/content";
 import SectionHeading from "@/components/ui/section-heading";
 import Icon, { type IconName } from "@/components/ui/icon";
-import ContactForm from "@/components/home/contact-form";
+import ContactForm from "@/app/contact/components/contact-form";
 import { pageMetadata } from "@/lib/seo";
 
 function IconBadge({ name }: { name: IconName }) {

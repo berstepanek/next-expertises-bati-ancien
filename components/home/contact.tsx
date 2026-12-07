@@ -1,6 +1,6 @@
 import { site } from "@/lib/content";
 import Icon, { type IconName } from "@/components/ui/icon";
-import ContactForm from "./contact-form";
+import ContactForm from "../../app/contact/components/contact-form";
 
 function IconBadge({ name }: { name: IconName }) {
   return (

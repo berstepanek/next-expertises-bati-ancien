@@ -80,7 +80,7 @@ export default async function ExpertisePage({ params }: Props) {
           ]),
         ]}
       />
-      <section className="on-dark bg-primary ">
+      <section className="on-dark bg-linear-to-br from-gradient-start to-gradient-end">
         <div className="container py-24 ">
           <div className="row">
             <div className="col-12 lg:col-8 flex flex-col gap-5 text-paper">
@@ -115,7 +115,7 @@ export default async function ExpertisePage({ params }: Props) {
             <aside className="col-12 lg:col-4">
               <div className="flex flex-col gap-4 rounded-[28px] border border-line bg-white p-7 lg:top-28">
                 {expertise.target && (
-                  <p className="m-0 rounded-[14px] bg-white px-4 py-3.5 text-[15px] text-muted-dark">
+                  <p className="m-0 rounded-[14px] bg-paper px-4 py-3.5 text-[15px] text-muted-dark">
                     <strong className="text-ink">Pour qui&nbsp;: </strong>
                     {expertise.target}
                   </p>

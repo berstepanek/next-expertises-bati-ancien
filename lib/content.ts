@@ -13,7 +13,7 @@ export type NavItem = { label: string; href: string };
 
 export const keyFigures = [
   { value: "20 ans", label: "d'expérience du bâti ancien" },
-  { value: "+200", label: "expertises réalisées" },
+  //{ value: "+200", label: "expertises réalisées" },
   { value: "10 jours", label: "délai moyen de remise du rapport" },
   { value: "Zone d'expertise", label: "Sur tout le territoire français" },
 ];

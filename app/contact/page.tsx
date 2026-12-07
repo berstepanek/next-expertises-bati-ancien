@@ -2,8 +2,9 @@ import { Metadata } from "next";
 import { site } from "@/lib/content";
 import SectionHeading from "@/components/ui/section-heading";
 import Icon, { type IconName } from "@/components/ui/icon";
-import ContactForm from "@/components/home/contact-form";
+import ContactForm from "@/app/contact/components/contact-form";
 import { pageMetadata } from "@/lib/seo";
+import { getPageBySlug } from "@/services/pages";
 
 function IconBadge({ name }: { name: IconName }) {
   return (
@@ -34,15 +35,19 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function ContactPage({
+export default async function ContactPage({
   title = (
     <>
-      Parlons de <span className="serif-accent text-accent">votre maison</span>
+      Parlons de <span className="serif-accent text-accent">votre projet</span>
     </>
   ),
   intro = "Décrivez votre situation : nous vous rappelons sous 48 h pour en parler, gratuitement et sans engagement.",
   className = "",
 }: ContactProps) {
+  // Contenu riche éditable : page WordPress « Contact » (vide = rien affiché).
+  const page = await getPageBySlug("contact").catch(() => null);
+  const content: string | null = page?.content?.trim() || null;
+
   return (
     <>
       <section className="on-dark text-paper bg-linear-to-br from-gradient-start to-gradient-end">
@@ -52,7 +57,16 @@ export default function ContactPage({
             eyebrow="Contact"
             title="Parlons de"
             accent="votre besoin"
-            intro=" Cabinet d'expertise indépendant, nous mettons notre savoir-faire technique et notre maîtrise du droit de la construction au service de la préservation des bâtiments traditionnels. Nous intervenons à vos côtés pour diagnostiquer les pathologies, résoudre les litiges de travaux et sécuriser vos transactions immobilières."
+            intro={
+              content ? (
+                <div
+                  className="cms-content flex flex-col gap-4 [&_p]:m-0 [&_ul]:m-0 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:m-0 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-accent [&_a]:underline"
+                  dangerouslySetInnerHTML={{ __html: content }}
+                />
+              ) : (
+                "Cabinet d'expertise indépendant, nous mettons notre savoir-faire technique et notre maîtrise du droit de la construction au service de la préservation des bâtiments traditionnels. Nous intervenons à vos côtés pour diagnostiquer les pathologies, résoudre les litiges de travaux et sécuriser vos transactions immobilières."
+              )
+            }
             dark
             introClassName="text-lg text-on-dark-muted max-w-[640px]"
           />

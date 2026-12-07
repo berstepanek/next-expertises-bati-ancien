@@ -3,7 +3,7 @@ import type { Expertise } from "@/services/expertise";
 import CheckList from "@/components/ui/check-list";
 import Icon, { type IconName } from "@/components/ui/icon";
 
-/** Icônes attribuées selon la position (aucun champ SCF dédié). */
+/** Icônes de repli selon la position, si aucune icône SCF valide (expertise_icon). */
 const ICONS: IconName[] = ["crack", "house-search", "scales"];
 
 type Props = {
@@ -20,14 +20,14 @@ export default function ExpertiseCard({
   headingLevel: Heading = "h2",
 }: Props) {
   const name = expertise.name || expertise.title;
-
+  console.log(expertise.icon);
   return (
     <article className="flex w-full flex-col overflow-hidden rounded-[28px] border border-line bg-white shadow-card">
       <div className="flex flex-col gap-5  px-7 pt-7 pb-8 bg-linear-to-br from-gradient-start to-gradient-end text-white">
         <div className="flex items-start justify-between">
           <span className="flex size-[60px] items-center justify-center rounded-[18px] bg-white/15">
             <Icon
-              name={ICONS[index % ICONS.length]}
+              name={expertise.icon ?? ICONS[index % ICONS.length]}
               strokeWidth={1.7}
               className="size-[30px] text-white"
             />

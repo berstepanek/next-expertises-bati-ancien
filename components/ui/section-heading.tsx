@@ -40,7 +40,13 @@ export default function SectionHeading({
           </>
         )}
       </Heading>
-      {intro && <p className={`m-0 ${introClassName}`}>{intro}</p>}
+      {/* Texte simple → <p> ; contenu riche (HTML CMS avec ses propres <p>) → <div> */}
+      {intro &&
+        (typeof intro === "string" ? (
+          <p className={`m-0 ${introClassName}`}>{intro}</p>
+        ) : (
+          <div className={`m-0 ${introClassName}`}>{intro}</div>
+        ))}
     </div>
   );
 }

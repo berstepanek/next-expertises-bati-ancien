@@ -4,6 +4,8 @@ import type { ExpertiseImage } from "./expertise";
 
 /** Section « Hero » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeHero = {
+  /** SCF « Actif » (hero_online) */
+  online: boolean | null;
   /** SCF « Titre » (hero_title) */
   title: string | null;
   /** SCF « Sous titre » (hero_subtitle) */
@@ -16,8 +18,38 @@ export type HomeHero = {
   labels: string[];
 };
 
+/** Section « Piliers d'intervention » de la home (groupe SCF `home` de la page d'accueil). */
+export type HomeIntervention = {
+  /** SCF « Actif » (intervention_online) */
+  online: boolean | null;
+  /** SCF « Baseline » (intervention_baseline) */
+  baseline: string | null;
+  /** SCF « Titre » (intervention_title) */
+  title: string | null;
+  /** SCF « Sous titre » (intervention_subtitle) */
+  subtitle: string | null;
+  /** SCF « Description » (intervention_description) */
+  description: string | null;
+};
+
+/** Section « Questions fréquentes » de la home (groupe SCF `home` de la page d'accueil). */
+export type HomeQuestion = {
+  /** SCF « Actif » (question_online) */
+  online: boolean | null;
+  /** SCF « Baseline » (question_baseline) */
+  baseline: string | null;
+  /** SCF « Titre » (question_title) */
+  title: string | null;
+  /** SCF « Sous titre » (question_subtitle) */
+  subtitle: string | null;
+  /** SCF « Description » (question_description) */
+  description: string | null;
+};
+
 /** Section « Situations » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeSituations = {
+  /** SCF « Actif » (situations_online) */
+  online: boolean | null;
   /** SCF « Titre » (situations_title) */
   title: string | null;
   /** SCF « Description » (situations_description) */
@@ -38,6 +70,8 @@ export type HomeItem = {
 
 /** Section « Méthode » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeMethod = {
+  /** SCF « Actif » (method_online) */
+  online: boolean | null;
   /** SCF « Titre » (method_title) */
   title: string | null;
   /** SCF « Description » (method_description) */
@@ -50,6 +84,8 @@ export type HomeMethod = {
 
 /** Section « Rapport » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeReport = {
+  /** SCF « Actif » (rapport_online) */
+  online: boolean | null;
   /** SCF « Titre » (rapport_title) */
   title: string | null;
   /** SCF « Description » (rapport_description) */
@@ -62,6 +98,8 @@ export type HomeReport = {
 
 /** Section « Votre interlocuteur » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeExpert = {
+  /** SCF « Actif » (interlocutor_online) */
+  online: boolean | null;
   /** SCF « Photo » (interlocutor_photo) */
   photo: ExpertiseImage | null;
   /** SCF « Titre » (interlocutor_title) */
@@ -84,6 +122,8 @@ export type HomeTestimony = {
 
 /** Section « Témoignages » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeTestimonials = {
+  /** SCF « Actif » (testimony_online) */
+  online: boolean | null;
   /** SCF « Titre » (testimony_title) */
   title: string | null;
   /** SCF « Baseline » (testimony_baseline) */
@@ -101,15 +141,24 @@ type RawImage = {
 } | null;
 
 type RawHome = {
+  heroOnline: boolean | null;
   heroTitle: string | null;
   heroSubtitle: string | null;
   heroDescription: string | null;
   heroScreenshot: RawImage;
   heroLabels: { heroLabelsText: string | null }[] | null;
+  interventionOnline: boolean | null;
+  interventionBaseline: string | null;
+  interventionTitle: string | null;
+  /** graphql_field_name SCF : « interventionSubTitle » (T majuscule) */
+  interventionSubTitle: string | null;
+  interventionDescription: string | null;
+  situationsOnline: boolean | null;
   situationsTitre: string | null;
   situationsDescription: string | null;
   situationsBaseline: string | null;
   situationsLabels: { situationsLabelsLabel: string | null }[] | null;
+  methodOnline: boolean | null;
   methodTitle: string | null;
   methodDescription: string | null;
   methodBaseline: string | null;
@@ -119,6 +168,7 @@ type RawHome = {
         methodLabelsDescription: string | null;
       }[]
     | null;
+  rapportOnline: boolean | null;
   rapportTitle: string | null;
   rapportDescription: string | null;
   rapportBaseline: string | null;
@@ -128,6 +178,7 @@ type RawHome = {
         rapportLabelsDescription: string | null;
       }[]
     | null;
+  interlocutorOnline: boolean | null;
   interlocutorPhoto: RawImage;
   interlocutorTitle: string | null;
   interlocutorDescription: string | null;
@@ -138,6 +189,7 @@ type RawHome = {
         interlocutorLabelsDescription: string | null;
       }[]
     | null;
+  testimonyOnline: boolean | null;
   testimonyTitle: string | null;
   testimonyBaseline: string | null;
   testimonyItem:
@@ -147,12 +199,19 @@ type RawHome = {
         testimonyitemName: string | null;
       }[]
     | null;
+  questionOnline: boolean | null;
+  questionBaseline: string | null;
+  questionTitle: string | null;
+  /** graphql_field_name SCF : « questionSubTitle » (T majuscule) */
+  questionSubTitle: string | null;
+  questionDescription: string | null;
 };
 
 const HOME_QUERY = `
   query Home {
     pageBy(uri: "/") {
       home {
+        heroOnline
         heroTitle
         heroSubtitle
         heroDescription
@@ -169,12 +228,19 @@ const HOME_QUERY = `
         heroLabels {
           heroLabelsText
         }
+        interventionOnline
+        interventionBaseline
+        interventionTitle
+        interventionSubTitle
+        interventionDescription
+          situationsOnline
         situationsTitre
         situationsDescription
         situationsBaseline
         situationsLabels {
           situationsLabelsLabel
         }
+          methodOnline
         methodTitle
         methodDescription
         methodBaseline
@@ -182,6 +248,7 @@ const HOME_QUERY = `
           methodLabelsTitle
           methodLabelsDescription
         }
+          rapportOnline
         rapportTitle
         rapportDescription
         rapportBaseline
@@ -189,6 +256,7 @@ const HOME_QUERY = `
           rapportLabelsTitle
           rapportLabelsDescription
         }
+          interlocutorOnline
         interlocutorPhoto {
           node {
             sourceUrl
@@ -206,12 +274,18 @@ const HOME_QUERY = `
           interlocutorLabelsTitle
           interlocutorLabelsDescription
         }
+          testimonyOnline
         testimonyTitle
         testimonyBaseline
         testimonyItem {
           testimonyItemDescription
           testimonyitemName
         }
+        questionOnline
+        questionBaseline
+        questionTitle
+        questionSubTitle
+        questionDescription
       }
     }
   }
@@ -256,6 +330,7 @@ export async function getHomeHero(): Promise<HomeHero | null> {
   if (!home) return null;
 
   return {
+    online: home.heroOnline,
     title: clean(home.heroTitle),
     subtitle: clean(home.heroSubtitle),
     description: clean(home.heroDescription),
@@ -266,11 +341,38 @@ export async function getHomeHero(): Promise<HomeHero | null> {
   };
 }
 
+export async function getHomeIntervention(): Promise<HomeIntervention | null> {
+  const home = await getHome();
+  if (!home) return null;
+
+  return {
+    online: home.interventionOnline,
+    baseline: clean(home.interventionBaseline),
+    title: clean(home.interventionTitle),
+    subtitle: clean(home.interventionSubTitle),
+    description: clean(home.interventionDescription),
+  };
+}
+
+export async function getHomeQuestion(): Promise<HomeQuestion | null> {
+  const home = await getHome();
+  if (!home) return null;
+
+  return {
+    online: home.questionOnline,
+    baseline: clean(home.questionBaseline),
+    title: clean(home.questionTitle),
+    subtitle: clean(home.questionSubTitle),
+    description: clean(home.questionDescription),
+  };
+}
+
 export async function getHomeSituations(): Promise<HomeSituations | null> {
   const home = await getHome();
   if (!home) return null;
 
   return {
+    online: home.situationsOnline,
     title: clean(home.situationsTitre),
     description: clean(home.situationsDescription),
     baseline: clean(home.situationsBaseline),
@@ -285,6 +387,7 @@ export async function getHomeMethod(): Promise<HomeMethod | null> {
   if (!home) return null;
 
   return {
+    online: home.methodOnline,
     title: clean(home.methodTitle),
     description: clean(home.methodDescription),
     baseline: clean(home.methodBaseline),
@@ -300,6 +403,7 @@ export async function getHomeReport(): Promise<HomeReport | null> {
   if (!home) return null;
 
   return {
+    online: home.rapportOnline,
     title: clean(home.rapportTitle),
     description: clean(home.rapportDescription),
     baseline: clean(home.rapportBaseline),
@@ -315,6 +419,7 @@ export async function getHomeExpert(): Promise<HomeExpert | null> {
   if (!home) return null;
 
   return {
+    online: home.interlocutorOnline,
     photo: toImage(home.interlocutorPhoto),
     title: clean(home.interlocutorTitle),
     description: clean(home.interlocutorDescription),
@@ -331,6 +436,7 @@ export async function getHomeTestimonials(): Promise<HomeTestimonials | null> {
   if (!home) return null;
 
   return {
+    online: home.testimonyOnline,
     title: clean(home.testimonyTitle),
     baseline: clean(home.testimonyBaseline),
     items: (home.testimonyItem ?? []).flatMap((row) => {

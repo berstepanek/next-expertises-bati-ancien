@@ -1,6 +1,7 @@
 import { site } from "@/lib/content";
 import Icon, { type IconName } from "@/components/ui/icon";
 import ContactForm from "../../app/contact/components/contact-form";
+import ButtonLink from "../ui/button-link";
 
 function IconBadge({ name }: { name: IconName }) {
   return (
@@ -25,7 +26,7 @@ type ContactProps = {
 export default function Contact({
   title = (
     <>
-      Parlons de <span className="serif-accent text-accent">votre maison</span>
+      Parlons de <span className="serif-accent text-accent">votre projet</span>
     </>
   ),
   intro = "Décrivez votre situation : nous vous rappelons sous 48 h pour en parler, gratuitement et sans engagement.",
@@ -41,6 +42,16 @@ export default function Contact({
           <div className="col-12 lg:col-5 flex flex-col gap-5">
             <h2 className="h2 text-[clamp(32px,4vw,46px)]">{title}</h2>
             <p className="m-0 text-lg text-on-dark-muted">{intro}</p>
+            <div>
+              <ButtonLink
+                href="/contact"
+                variant="primary"
+                size="md"
+                className="hidden lg:inline-flex"
+              >
+                Demander une expertise
+              </ButtonLink>
+            </div>
           </div>
           <div className="col-12 lg:col-7">
             <div className="mt-2 flex flex-col gap-3.5 text-lg font-semibold">

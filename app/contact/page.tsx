@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ContactPage({
   title = (
     <>
-      Parlons de <span className="serif-accent text-accent">votre maison</span>
+      Parlons de <span className="serif-accent text-accent">votre projet</span>
     </>
   ),
   intro = "Décrivez votre situation : nous vous rappelons sous 48 h pour en parler, gratuitement et sans engagement.",

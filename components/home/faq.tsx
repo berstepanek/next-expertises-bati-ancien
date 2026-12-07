@@ -35,8 +35,14 @@ export default async function Faq() {
         </div>
         <div className="col-12 lg:col-8 flex flex-col gap-3">
           {faqs.slice(0, HOME_FAQ_LIMIT).map((faq, i) => (
-            <AccordionItem key={faq.id} question={faq.question} defaultOpen={i === 0}>
-              {faq.answer && <p className="m-0 whitespace-pre-line">{faq.answer}</p>}
+            <AccordionItem
+              key={faq.id}
+              question={faq.question}
+              defaultOpen={i === 0}
+            >
+              {faq.answer && (
+                <p className="m-0 whitespace-pre-line">{faq.answer}</p>
+              )}
               <Link
                 href={`/faq/${faq.slug}`}
                 className="mt-3 inline-block font-semibold text-primary underline"
@@ -46,7 +52,10 @@ export default async function Faq() {
             </AccordionItem>
           ))}
           {faqs.length > HOME_FAQ_LIMIT && (
-            <Link href="/faq" className="mt-3 self-start font-semibold underline">
+            <Link
+              href="/faq"
+              className="mt-3 self-start font-semibold underline"
+            >
               Toutes les questions
             </Link>
           )}

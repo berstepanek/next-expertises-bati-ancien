@@ -1,4 +1,5 @@
 import { fetchGraphQL } from "../lib/graphql-client";
+import { isIconName, type IconName } from "@/components/ui/icon";
 
 export type ExpertiseImage = {
   sourceUrl: string;
@@ -25,6 +26,8 @@ export type Expertise = {
   strengths: string[];
   /** SCF « Pour qui » (expertise_target) */
   target: string | null;
+  /** SCF « Icone » (expertise_icon), nom d'icône du sprite */
+  icon: IconName | null;
   image: ExpertiseImage | null;
 };
 
@@ -33,12 +36,13 @@ type RawExpertiseFields = {
   expertise: string | null;
   descriptionCourte: string | null;
   pourQui: string | null;
+  expertiseIcon: string | null;
   expertiseStrengths: { expertiseStrengths: string | null }[] | null;
 };
 
 type RawExpertise = Omit<
   Expertise,
-  "name" | "shortDescription" | "strengths" | "target" | "image"
+  "name" | "shortDescription" | "strengths" | "target" | "icon" | "image"
 > & {
   description: RawExpertiseFields | null;
   featuredImage: {
@@ -65,6 +69,7 @@ const EXPERTISE_FIELDS = `
     expertise
     descriptionCourte
     pourQui
+    expertiseIcon
     expertiseStrengths {
       expertiseStrengths
     }
@@ -111,6 +116,7 @@ const EXPERTISE_BY_SLUG_QUERY = `
 function normalizeExpertise(raw: RawExpertise): Expertise {
   const { description, featuredImage, ...rest } = raw;
   const media = featuredImage?.node;
+  const icon = description?.expertiseIcon?.trim();
   return {
     ...rest,
     name: description?.expertise || null,
@@ -119,6 +125,7 @@ function normalizeExpertise(raw: RawExpertise): Expertise {
       .map((row) => row.expertiseStrengths?.trim())
       .filter((wording): wording is string => !!wording),
     target: description?.pourQui || null,
+    icon: isIconName(icon) ? icon : null,
     image: media?.sourceUrl
       ? {
           sourceUrl: media.sourceUrl,

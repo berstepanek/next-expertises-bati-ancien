@@ -1,7 +1,7 @@
 /* Recherche plein texte sur un petit index (quelques dizaines de documents) :
  * insensible aux accents et à la casse, sans dépendance. */
 
-export type SearchDocType = "expertise" | "faq" | "page";
+export type SearchDocType = "expertise" | "situation" | "faq" | "page";
 
 export type SearchDoc = {
   type: SearchDocType;
@@ -20,6 +20,7 @@ export type SearchResult = SearchDoc & {
 
 const TYPE_WEIGHT: Record<SearchDocType, number> = {
   expertise: 0.3,
+  situation: 0.25,
   faq: 0.2,
   page: 0.1,
 };

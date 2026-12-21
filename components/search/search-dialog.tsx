@@ -23,6 +23,7 @@ import { useMounted } from "@/lib/use-mounted";
 
 const TYPE_LABEL: Record<SearchDocType, string> = {
   expertise: "Expertise",
+  situation: "Situation",
   faq: "Question",
   page: "Page",
 };

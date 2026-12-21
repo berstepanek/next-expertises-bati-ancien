@@ -5,6 +5,7 @@ import ButtonLink from "@/components/ui/button-link";
 import Menu from "./menu";
 import HeaderShell from "./header-shell";
 import MobileMenu from "./mobile-menu";
+import CallbackDialog from "./callback-dialog";
 import SearchDialog from "@/components/search/search-dialog";
 
 export default function Header() {
@@ -47,9 +48,9 @@ export default function Header() {
           href={site.phone.href}
           className="hidden lg:flex min-h-11 items-center gap-2 text-[15px] font-semibold text-white no-underline hover:text-accent"
         >
-          <Icon name="phone" strokeWidth={1.8} />
           {site.phone.label}
         </a>
+        <CallbackDialog className="hidden lg:inline-flex" />
         <ButtonLink
           href="/contact"
           variant="primary"

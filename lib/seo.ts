@@ -14,6 +14,7 @@ export const EXCLUDED_WP_PAGES = new Set([
   "accueil",
   "faq",
   "expertises",
+  "situations",
   "contact",
   "page-d-exemple",
   "sample-page",

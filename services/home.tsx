@@ -14,9 +14,12 @@ export type HomeHero = {
   description: string | null;
   /** SCF « Image de fond » (hero_screenshot) */
   image: ExpertiseImage | null;
-  /** SCF « Libellés » (hero_labels) */
-  labels: string[];
+  /** SCF « Situations » (hero_situations), relation vers le CPT situations */
+  situations: HomeSituationLink[];
 };
+
+/** Situation liée par une relation SCF, affichée comme lien vers /situations/[slug]. */
+export type HomeSituationLink = { id: string; slug: string; name: string };
 
 /** Section « Piliers d'intervention » de la home (groupe SCF `home` de la page d'accueil). */
 export type HomeIntervention = {
@@ -56,8 +59,8 @@ export type HomeSituations = {
   description: string | null;
   /** SCF « Baseline » (situation_baseline) */
   baseline: string | null;
-  /** SCF « Libellés » (situations_labels) */
-  labels: string[];
+  /** SCF « Situations » (situations_list), relation vers le CPT situations */
+  situations: HomeSituationLink[];
 };
 
 /** Ligne de répéteur titre + description (method_labels, rapport_labels). */
@@ -140,13 +143,38 @@ type RawImage = {
   } | null;
 } | null;
 
+// Node d'une relation SCF (ContentNode) : champs absents s'il ne s'agit pas d'une Situation.
+type RawSituationNode = {
+  id?: string;
+  slug?: string;
+  title?: string | null;
+  situationFields?: {
+    situationName: string | null;
+    situationShortDescription: string | null;
+  } | null;
+};
+
+const SITUATION_LINK_FIELDS = `
+  nodes {
+    ... on Situation {
+      id
+      slug
+      title
+      situationFields {
+        situationName
+        situationShortDescription
+      }
+    }
+  }
+`;
+
 type RawHome = {
   heroOnline: boolean | null;
   heroTitle: string | null;
   heroSubtitle: string | null;
   heroDescription: string | null;
   heroScreenshot: RawImage;
-  heroLabels: { heroLabelsText: string | null }[] | null;
+  heroSituations: { nodes: RawSituationNode[] } | null;
   interventionOnline: boolean | null;
   interventionBaseline: string | null;
   interventionTitle: string | null;
@@ -157,7 +185,7 @@ type RawHome = {
   situationsTitre: string | null;
   situationsDescription: string | null;
   situationsBaseline: string | null;
-  situationsLabels: { situationsLabelsLabel: string | null }[] | null;
+  situationsList: { nodes: RawSituationNode[] } | null;
   methodOnline: boolean | null;
   methodTitle: string | null;
   methodDescription: string | null;
@@ -225,8 +253,8 @@ const HOME_QUERY = `
             }
           }
         }
-        heroLabels {
-          heroLabelsText
+        heroSituations {
+          ${SITUATION_LINK_FIELDS}
         }
         interventionOnline
         interventionBaseline
@@ -237,8 +265,8 @@ const HOME_QUERY = `
         situationsTitre
         situationsDescription
         situationsBaseline
-        situationsLabels {
-          situationsLabelsLabel
+        situationsList {
+          ${SITUATION_LINK_FIELDS}
         }
           methodOnline
         methodTitle
@@ -316,6 +344,19 @@ function toImage(raw: RawImage): ExpertiseImage | null {
   };
 }
 
+/** Nodes d'une relation SCF vers des liens de situation (ignore ceux sans slug ni libellé). */
+function toSituationLinks(
+  nodes: RawSituationNode[] | undefined,
+  pickLabel: (node: RawSituationNode) => string | null,
+): HomeSituationLink[] {
+  return (nodes ?? []).flatMap((node) => {
+    const name = pickLabel(node);
+    return node.id && node.slug && name
+      ? [{ id: node.id, slug: node.slug, name }]
+      : [];
+  });
+}
+
 /** Un seul appel GraphQL par rendu, partagé entre les sections de la home. */
 const getHome = cache(async (): Promise<RawHome | null> => {
   const data = await fetchGraphQL<{
@@ -335,9 +376,11 @@ export async function getHomeHero(): Promise<HomeHero | null> {
     subtitle: clean(home.heroSubtitle),
     description: clean(home.heroDescription),
     image: toImage(home.heroScreenshot),
-    labels: (home.heroLabels ?? [])
-      .map((row) => clean(row.heroLabelsText))
-      .filter((label): label is string => !!label),
+    situations: toSituationLinks(
+      home.heroSituations?.nodes,
+      (node) =>
+        clean(node.situationFields?.situationName) ?? clean(node.title),
+    ),
   };
 }
 
@@ -376,9 +419,13 @@ export async function getHomeSituations(): Promise<HomeSituations | null> {
     title: clean(home.situationsTitre),
     description: clean(home.situationsDescription),
     baseline: clean(home.situationsBaseline),
-    labels: (home.situationsLabels ?? [])
-      .map((row) => clean(row.situationsLabelsLabel))
-      .filter((label): label is string => !!label),
+    situations: toSituationLinks(
+      home.situationsList?.nodes,
+      (node) =>
+        clean(node.situationFields?.situationShortDescription) ??
+        clean(node.situationFields?.situationName) ??
+        clean(node.title),
+    ),
   };
 }
 

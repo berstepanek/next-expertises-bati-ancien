@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getHomeHero } from "@/services/home";
 import ButtonLink from "@/components/ui/button-link";
 import Icon from "@/components/ui/icon";
@@ -51,18 +52,20 @@ export default async function Hero() {
                     Demander une expertise
                   </ButtonLink>
                 </div>
-                {hero && hero.labels.length > 0 && (
+                {hero && hero.situations.length > 0 && (
                   <ul className="m-0 mt-2 flex list-none flex-wrap gap-x-7 gap-y-3 p-0 text-[15px] font-medium text-paper">
-                    {hero.labels.map((label, i) => (
-                      <li
-                        key={`${i}-${label}`}
-                        className="flex items-center gap-2"
-                      >
-                        <Icon
-                          name="check"
-                          className="size-[18px] shrink-0 text-accent"
-                        />
-                        {label}
+                    {hero.situations.map((situation) => (
+                      <li key={situation.id}>
+                        <Link
+                          href={`/situations/${situation.slug}`}
+                          className="flex items-center gap-2 rounded-sm underline-offset-4 text-white hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                        >
+                          <Icon
+                            name="check"
+                            className="size-[18px] shrink-0 text-accent"
+                          />
+                          {situation.name}
+                        </Link>
                       </li>
                     ))}
                   </ul>

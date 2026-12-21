@@ -7,6 +7,7 @@ import { site } from "@/lib/content";
 import { useMounted } from "@/lib/use-mounted";
 import Icon from "@/components/ui/icon";
 import ButtonLink from "@/components/ui/button-link";
+import CallbackDialog from "./callback-dialog";
 
 /* Bouton burger + offcanvas (mobile / tablette, < lg).
  * Le menu est rendu côté serveur et transmis via `children`. */
@@ -50,7 +51,7 @@ export default function MobileMenu({
           close();
         }
       }}
-      className="m-0 ml-auto h-dvh max-h-none w-[min(360px,88vw)] max-w-none translate-x-full overflow-hidden border-l border-line bg-paper p-0 text-ink shadow-dialog transition-[translate,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-ink/60 backdrop:backdrop-blur-sm open:translate-x-0 starting:open:translate-x-full motion-reduce:transition-none"
+      className="m-0 ml-auto h-dvh max-h-none w-[min(360px,88vw)] max-w-none translate-x-full overflow-hidden border-l border-line bg-white p-0 text-ink shadow-dialog transition-[translate,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-ink/60 backdrop:backdrop-blur-sm open:translate-x-0 starting:open:translate-x-full motion-reduce:transition-none"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
@@ -80,6 +81,7 @@ export default function MobileMenu({
             <Icon name="phone" strokeWidth={1.8} />
             {site.phone.label}
           </a>
+          <CallbackDialog />
           <ButtonLink href="/contact" variant="accent" size="md">
             Demander une expertise
           </ButtonLink>

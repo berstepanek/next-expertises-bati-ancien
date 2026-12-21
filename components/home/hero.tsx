@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getHomeHero } from "@/services/home";
 import ButtonLink from "@/components/ui/button-link";
 import Icon from "@/components/ui/icon";
+import CallbackDialog from "../layout/callback-dialog";
 
 export default async function Hero() {
   const hero = await getHomeHero();
@@ -51,6 +52,7 @@ export default async function Hero() {
                   <ButtonLink href="/contact" withArrow>
                     Demander une expertise
                   </ButtonLink>
+                  <CallbackDialog className="inline-flex lg:hidden" />
                 </div>
                 {hero && hero.situations.length > 0 && (
                   <ul className="m-0 mt-2 flex list-none flex-wrap gap-x-7 gap-y-3 p-0 text-[15px] font-medium text-paper">

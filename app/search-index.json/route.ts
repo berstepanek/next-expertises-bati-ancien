@@ -1,4 +1,5 @@
 import { getAllExpertises } from "@/services/expertise";
+import { getAllSituations } from "@/services/situation";
 import { getAllFaqs } from "@/services/faq";
 import { getAllPages } from "@/services/pages";
 import { EXCLUDED_WP_PAGES, toPlainText } from "@/lib/seo";
@@ -14,8 +15,9 @@ function joinText(...parts: (string | null | undefined)[]) {
 }
 
 export async function GET() {
-  const [expertises, faqs, pages] = await Promise.all([
+  const [expertises, situations, faqs, pages] = await Promise.all([
     getAllExpertises().catch(() => []),
+    getAllSituations().catch(() => []),
     getAllFaqs().catch(() => []),
     getAllPages().catch(() => []),
   ]);
@@ -32,6 +34,13 @@ export async function GET() {
         e.target,
         e.content,
       ),
+    })),
+    ...situations.map((s) => ({
+      type: "situation" as const,
+      title: s.name || toPlainText(s.title),
+      url: `/situations/${s.slug}`,
+      excerpt: toPlainText(s.shortDescription || s.excerpt || s.longDescription),
+      text: joinText(s.shortDescription, s.longDescription, s.content),
     })),
     ...faqs.map((f) => ({
       type: "faq" as const,
